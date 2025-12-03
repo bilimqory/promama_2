@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>ProMama – эко-ретрит и день восстановления для женщин и мам</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="Эко-ретрит ProMama: день полного восстановления для женщин и мам. Массажи, сауна, бенкунг, уход после родов, помощь с малышом и тишина природы."
+  />
+  <!-- Bootstrap CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    crossorigin="anonymous"
+  />
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: #f8fafb;
+      color: #000000;
+    }
+    .navbar {
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      padding-top: 90px;
+      padding-bottom: 60px;
+      background-image:
+        linear-gradient(135deg, rgba(240,253,244,0.55), rgba(239,246,255,0.55));
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: 12%;
+      top: 5%;
+      width: 33%;
+      height: 93%;
+      background-image: url('images/hero-mom-tea.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      border-radius: 1.4rem;
+    }
+    .hero-photo {
+      border-radius: 1.4rem;
+      overflow: hidden;
+      background-image: url('images/hero-mom-tea.png');
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+      min-height: 360px;
+      height: 100%;
+    }
+    .hero-title {
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .hero-subtitle {
+      font-size: 1rem;
+      color: #000000;
+      max-width: 36rem;
+    }
+    .badge-soft {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      background-color: rgba(16, 185, 129, 0.08);
+      color: #047857;
+    }
+    .section-title {
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    .section-subtitle {
+      color: #000000;
+      max-width: 32rem;
+    }
+    .card-soft {
+      border: none;
+      border-radius: 1.1rem;
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+    }
+    .icon-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #ecfdf3;
+      color: #16a34a;
+      font-size: 1.2rem;
+    }
+    .package-price {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #047857;
+    }
+    .faq-button {
+      text-align: left;
+      font-weight: 500;
+      color: #000000;
+    }
+    .whatsapp-float {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 999;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.7rem 1.2rem;
+      border-radius: 999px;
+      border: none;
+      background-color: #16a34a;
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 10px 20px rgba(22, 163, 74, 0.35);
+      text-decoration: none;
+    }
+    .whatsapp-float:hover {
+      background-color: #15803d;
+      color: #fff;
+    }
+    footer {
+      background-color: #0b1120;
+      color: #e5e7eb;
+      padding-top: 2rem;
+      padding-bottom: 2rem;
+      margin-top: 3rem;
+    }
+    .hero-image,
+    .section-photo {
+      border-radius: 1.4rem;
+      overflow: hidden;
+    }
+    .hero-image img,
+    .section-photo img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    /* Utility classes to control image behavior */
+    .img-cover {
+      object-fit: cover;
+    }
+    .img-contain {
+      object-fit: contain;
+    }
+    /* Fine-tune focus for hero */
+    .img-hero-top {
+      object-position: center top;
+    }
+    .hero-image {
+      max-height: 520px;
+    }
+    .section-photo-tall {
+      max-height: 420px;
+    }
+    .section-photo-small {
+      max-height: 200px;
+    }
+    /* Lightbox (modal image viewer) */
+    .lightbox-backdrop {position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:2000;opacity:0;pointer-events:none;transition:opacity .25s ease;}
+    .lightbox-backdrop.show {opacity:1;pointer-events:auto;}
+    .lightbox-content {max-width:min(90vw,1100px);max-height:86vh;position:relative;}
+    .lightbox-content img {width:100%;height:100%;object-fit:contain;background:#000;border-radius:1rem;}
+    .lightbox-close {position:absolute;top:.5rem;right:.5rem;background:rgba(0,0,0,.55);color:#fff;border:none;border-radius:999px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;cursor:pointer;}
+    .lightbox-close:hover {background:rgba(0,0,0,.75);}    
+    .lightbox-nav {position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 0.5rem;pointer-events:none;}
+    .lightbox-btn {background:rgba(0,0,0,.45);color:#fff;border:none;border-radius:999px;width:52px;height:52px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;cursor:pointer;pointer-events:auto;transition:background .2s ease;}
+    .lightbox-btn:hover {background:rgba(0,0,0,.7);} 
+    .lightbox-caption-bar {position:absolute;left:0;bottom:-2.4rem;width:100%;text-align:center;color:#e5e7eb;font-size:.8rem;font-weight:500;}
+    @media (max-width:768px){.lightbox-content{max-width:96vw;max-height:70vh}.lightbox-btn{width:44px;height:44px;font-size:1.3rem}.lightbox-caption-bar{bottom:-2rem;font-size:.7rem}}
+    /* Mobile-friendly hero image */
+    @media (max-width: 768px) {
+      .hero {
+        padding-top: 70px;
+        padding-bottom: 30px;
+        background-image: linear-gradient(135deg, rgba(240,253,244,0.55), rgba(239,246,255,0.55)), url('images/hero-mom-tea.png');
+        background-size: cover;
+        background-position: center top;
+        background-repeat: no-repeat;
+      }
+      .hero::after { display: none; }
+      .hero .container {
+        margin-top: 0;
+      }
+      .hero-title {
+        font-size: clamp(1.8rem, 6vw, 2.4rem);
+      }
+      .hero-subtitle {
+        max-width: 100%;
+      }
+    }
+    /* Date range picker */
+    .daterange-wrapper { position: relative; }
+    .daterange-popover {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      z-index: 1000;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 12px 26px rgba(15,23,42,0.08);
+      border-radius: 0.75rem;
+      padding: 0.75rem;
+      width: 320px;
+      display: none;
+    }
+    .daterange-popover.show { display: block; }
+    .daterange-actions { display:flex; justify-content:flex-end; gap:0.5rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Навбар -->
+  <nav class="navbar navbar-expand-lg sticky-top navbar-light">
+    <div class="container-fluid px-3 px-md-4 px-lg-5">
+      <a class="navbar-brand fw-semibold" href="#top">
+        ProMama <span class="text-success">eco</span>
+      </a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navMenu"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+        <ul class="navbar-nav mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#about">О нас</a></li>
+          <li class="nav-item"><a class="nav-link" href="#includes">Что входит</a></li>
+          <li class="nav-item"><a class="nav-link" href="#packages">Форматы и номера</a></li>
+          <li class="nav-item"><a class="nav-link" href="#moms">Для мам</a></li>
+          <li class="nav-item"><a class="nav-link" href="#baby-room">Люлечная</a></li>
+          
+          <li class="nav-item"><a class="nav-link" href="#reviews">Отзывы</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacts">Контакты</a></li>
+        </ul>
+        <div class="d-none d-lg-flex align-items-center ms-4 gap-2">
+          <div class="dropdown me-3">
+            <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              RU / KZ
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="#" aria-label="Русский">Русский</a></li>
+              <li><a class="dropdown-item" href="#" aria-label="Қазақша">Қазақша</a></li>
+            </ul>
+          </div>
+          <span class="me-3 small text-muted">+7 775 691 7777</span>
+          <a href="#contacts" class="btn btn-success btn-sm me-2">Забронировать</a>
+          <a
+            href="https://wa.me/77756917777?text=Здравствуйте,%20хочу%20забронировать%20день%20в%20ProMama"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-outline-success btn-sm"
+          >
+            WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero: мама на террасе -->
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="row align-items-center gy-4">
+        <div class="col-lg-6">
+          <div class="badge-soft mb-3">
+            <span>🌿 Эко-ретрит для женщин и мам</span>
+          </div>
+          <h1 class="hero-title mb-3">
+            День полного восстановления в ProMama
+          </h1>
+          <p class="hero-subtitle mb-4">
+            Пространство, где можно выдохнуть: массажи, сауна, бенкунг после
+            родов, помощь с малышом и тишина гор. Приезжаете всего на один
+            день — а ощущение отдыха, словно после отпуска.
+          </p>
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <a href="#contacts" class="btn btn-success btn-lg">
+              Забронировать день
+            </a>
+            <a
+              href="https://wa.me/77756917777?text=Здравствуйте,%20хочу%20узнать%20подробнее%20про%20ProMama"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-outline-success btn-lg"
+            >
+              Написать в WhatsApp
+            </a>
+          </div>
+          <p class="small text-muted mb-0">
+            🧡 Можно приехать с малышом — за ребёнком аккуратно присмотрят
+            ассистенты, пока вы отдыхаете.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+
+  
+  <!-- О ProMama + внешний вид отеля -->
+  <section class="py-5" id="about">
+    <div class="container">
+      <div class="row gy-4 align-items-center">
+        <div class="col-lg-6">
+          <h2 class="section-title">О ProMama</h2>
+          <p class="section-subtitle mb-3">
+            ProMama — это небольшое эко-пространство за городом, созданное для
+            мягкого восстановления женского тела и нервной системы.
+          </p>
+          <p class="mb-2">
+            Здесь нет суеты большого курорта: только тишина, чистый воздух,
+            горы за окном и команда, которая знает, как бережно работать с
+            женщинами после стресса, беременности и родов.
+          </p>
+          <p class="mb-0">
+            Наш формат — компактный <strong>дневной ретрит</strong>: вы
+            приезжаете утром, проводите день в заботливой атмосфере и
+            возвращаетесь домой уже в другом состоянии.
+          </p>
+        </div>
+        <div class="col-lg-6">
+          <div class="section-photo section-photo-tall">
+            <img src="images/hotel-exterior.jpg" alt="Здание ProMama с улицы" class="img-cover js-lightbox" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Что входит + фото завтрака -->
+  <section class="py-5 bg-light" id="includes">
+    <div class="container">
+      <div class="row gy-4 align-items-center">
+        <div class="col-lg-6 order-lg-1 order-2">
+          <h2 class="section-title">Что входит в ваш день</h2>
+          <p class="section-subtitle mb-3">
+            Как в Saya и Nest, мы собираем всё важное в один понятный формат —
+            вы просто приезжаете, а обо всём остальном мы уже подумали.
+          </p>
+          <ul class="list-unstyled">
+            <li class="mb-2">• Индивидуальный телесный массаж и массаж лица</li>
+            <li class="mb-2">• Сауна с сухим паром и зона релакса</li>
+            <li class="mb-2">• Травяные чаи, кофе и домашние угощения</li>
+            <li class="mb-2">• Тёплые пледы, тихие комнаты для отдыха</li>
+            <li class="mb-2">• По запросу — послеродовой уход и бенкунг</li>
+          </ul>
+          <p class="small text-muted mb-0">
+            Программу можно адаптировать под ваш запрос: больше телесных
+            практик, больше сна или мягкий послеродовой фокус.
+          </p>
+        </div>
+        <div class="col-lg-6 order-lg-2 order-1">
+          <div class="row g-3">
+            <div class="col-12">
+              <div class="section-photo section-photo-small">
+                <img src="images/breakfast-main.png" alt="Гости ProMama за завтраком" class="img-contain js-lightbox" loading="lazy" />
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="section-photo section-photo-small">
+                <img src="images/breakfast-snacks.png" alt="Домашние сладости и угощения ProMama" class="img-contain js-lightbox" loading="lazy" />
+              </div>
+            </div>
+            <div class="col-sm-6 d-none d-sm-block">
+              <div class="section-photo section-photo-small">
+                <img src="images/IMG_2271.JPG" alt="Интерьер ProMama — дополнительный кадр" class="img-cover js-lightbox" loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Форматы и номера + фото комнат -->
+  <section class="py-5" id="packages">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="section-title">Форматы дня и номера ProMama</h2>
+        <p class="section-subtitle mx-auto">
+          Как у Nest, мы предлагаем несколько форматов — вы выбираете тот, что
+          лучше всего откликается. Ниже пример, наполнение и цены можно
+          донастроить.
+        </p>
+      </div>
+      <div class="row g-4 align-items-stretch mb-4">
+        <div class="col-md-6">
+          <div class="card card-soft h-100">
+            <div class="row g-0 h-100">
+              <div class="col-sm-6">
+                <div class="section-photo h-100">
+                  <img src="images/lux-room.jpg" alt="Люкс номер ProMama" class="img-cover js-lightbox" loading="lazy" />
+                </div>
+              </div>
+              <div class="col-sm-6 d-flex flex-column p-3">
+                <h3 class="h6 mb-1">Люкс день релакса</h3>
+                <p class="small text-muted mb-2">Номер с видом на горы</p>
+                <p class="package-price mb-3">Цена по запросу</p>
+                <ul class="small mb-3">
+                  <li>Просторный номер с панорамными окнами</li>
+                  <li>Кровать king-size, тёплые пледы</li>
+                  <li>Массаж, сауна и время для сна</li>
+                </ul>
+                <div class="mt-auto">
+                  <a href="#contacts" class="btn btn-outline-success w-100">
+                    Забронировать люкс день
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card card-soft h-100">
+            <div class="row g-0 h-100">
+              <div class="col-sm-6">
+                <div class="section-photo h-100">
+                  <img src="images/vip-room.jpg" alt="VIP номер ProMama с люлькой" class="img-cover js-lightbox" loading="lazy" />
+                </div>
+              </div>
+              <div class="col-sm-6 d-flex flex-column p-3">
+                <h3 class="h6 mb-1">VIP после родов</h3>
+                <p class="small text-muted mb-2">Номер «мама + малыш»</p>
+                <p class="package-price mb-3">Цена по запросу</p>
+                <ul class="small mb-3">
+                  <li>Номер с отдельной детской люлькой</li>
+                  <li>Послеродовой уход и бенкунг</li>
+                  <li>Помощь ассистентов по уходу за малышом</li>
+                </ul>
+                <div class="mt-auto">
+                  <a href="#contacts" class="btn btn-success w-100">
+                    Выбрать VIP формат
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Дополнительный визуальный блок с террасой -->
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6">
+          <div class="section-photo section-photo-tall">
+            <img src="images/terrace-view.jpg" alt="Терраса ProMama с видом на горы" class="img-cover js-lightbox" loading="lazy" />
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <h3 class="h5 mb-2">Терраса и горный воздух</h3>
+          <p class="small mb-2">
+            После процедур можно выйти на террасу, укутаться в плед и просто
+            смотреть на горы. Многие гости говорят, что это лучший момент дня.
+          </p>
+          <p class="small mb-0">
+            Здесь удобно выпить чай, помолчать, поговорить с подругой или
+            просто побыть одной.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Для мам + фото кормящей мамы -->
+  <section class="py-5 bg-light" id="moms">
+    <div class="container">
+      <div class="row gy-4 align-items-center">
+        <div class="col-lg-6 order-lg-1 order-2">
+          <h2 class="section-title">Если вы мама — пространство для вас</h2>
+          <p class="section-subtitle mb-3">
+            Как у Nest, фокус ProMama — сделать переход в материнство мягким.
+            Здесь можно быть уставшей, растрёпанной, с малышом на руках — и это
+            нормально.
+          </p>
+          <ul class="list-unstyled">
+            <li class="mb-2">• Безоценочное, принимающее пространство</li>
+            <li class="mb-2">• Помощь с ребёнком на время процедур</li>
+            <li class="mb-2">• Комнаты, где удобно кормить и укладывать малыша</li>
+            <li class="mb-2">• Возможность просто поспать и восстановиться</li>
+          </ul>
+          <p class="small text-muted mb-0">
+            Формат можно адаптировать: приехать с малышом, вместе с подругой
+            или одной.
+          </p>
+        </div>
+        <div class="col-lg-6 order-lg-2 order-1">
+          <div class="section-photo section-photo-tall">
+            <img src="images/mom-baby.png" alt="Мама с малышом в ProMama" class="img-cover js-lightbox" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Люлечная как отдельная секция -->
+  <section class="py-5" id="baby-room">
+    <div class="container">
+      <div class="row gy-4 align-items-center">
+        <div class="col-lg-6">
+          <div class="section-photo section-photo-tall">
+            <img src="images/baby-room.jpg" alt="Люлечная ProMama с круглыми кроватками" class="img-contain js-lightbox" loading="lazy" />
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <h2 class="section-title">Люлечная и забота о малышах</h2>
+          <p class="section-subtitle mb-3">
+            Отдельное пространство для малышей с круглыми люльками и мягким
+            светом — чтобы вы могли быть спокойны, пока отдыхаете.
+          </p>
+          <ul class="list-unstyled">
+            <li class="mb-2">• Круглые люльки с тёплыми пледами</li>
+            <li class="mb-2">• Визуальный контакт через окна и камеры (если планируется)</li>
+            <li class="mb-2">• Ассистенты, которые помогают с малышами</li>
+          </ul>
+          <p class="small text-muted mb-0">
+            Формат и правила пребывания малышей можно подробно обсудить с
+            координатором при бронировании.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-5" id="faq">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-5">
+          <h2 class="section-title">Частые вопросы</h2>
+          <p class="section-subtitle">
+            Здесь можно разместить ответы на самые частые вопросы гостей:
+            длительность дня, как добраться, можно ли беременным и т.д.
+          </p>
+        </div>
+        <div class="col-lg-7">
+          <div class="accordion" id="faqAccordion">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faqOne">
+                <button
+                  class="accordion-button faq-button"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#faqCollapseOne"
+                >
+                  На сколько по времени рассчитан день?
+                </button>
+              </h2>
+              <div
+                id="faqCollapseOne"
+                class="accordion-collapse collapse show"
+                data-bs-parent="#faqAccordion"
+              >
+                <div class="accordion-body">
+                  В среднем день в ProMama длится 5–7 часов. Точное расписание
+                  можно адаптировать под ваш режим и формат программы.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faqTwo">
+                <button
+                  class="accordion-button collapsed faq-button"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#faqCollapseTwo"
+                >
+                  Можно ли приехать беременной?
+                </button>
+              </h2>
+              <div
+                id="faqCollapseTwo"
+                class="accordion-collapse collapse"
+                data-bs-parent="#faqAccordion"
+              >
+                <div class="accordion-body">
+                  Часть практик доступна и во время беременности, но мы всегда
+                  уточняем срок и самочувствие, а также рекомендуем обсудить
+                  формат с вашим врачом.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faqThree">
+                <button
+                  class="accordion-button collapsed faq-button"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#faqCollapseThree"
+                >
+                  Как забронировать дату и узнать стоимость?
+                </button>
+              </h2>
+              <div
+                id="faqCollapseThree"
+                class="accordion-collapse collapse"
+                data-bs-parent="#faqAccordion"
+              >
+                <div class="accordion-body">
+                  Оставьте заявку на сайте или напишите нам в WhatsApp. Мы
+                  ответим, расскажем про форматы, стоимость и предложим свободные
+                  даты.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="faqFour">
+                <button
+                  class="accordion-button collapsed faq-button"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#faqCollapseFour"
+                >
+                  Где вы находитесь и как добраться?
+                </button>
+              </h2>
+              <div
+                id="faqCollapseFour"
+                class="accordion-collapse collapse"
+                data-bs-parent="#faqAccordion"
+              >
+                <div class="accordion-body">
+                  Мы находимся за городом в экозоне. После подтверждения брони
+                  отправим точный адрес, схему проезда и ориентиры по геолокации.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Отзывы гостей (перемещено после FAQ) -->
+  <section class="py-5 bg-light" id="reviews">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="section-title">Отзывы гостей</h2>
+        <p class="section-subtitle mx-auto">Несколько слов от мам и женщин, которые уже были у нас.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card card-soft h-100 p-3">
+            <div class="d-flex align-items-center mb-2">
+              <span class="icon-circle me-2">★</span>
+              <strong>5.0</strong>
+            </div>
+            <p class="small mb-2">
+              «Тёплый, спокойный день. Массаж и сауна помогли выдохнуть, а за малышом аккуратно присмотрели — смогла просто поспать».
+            </p>
+            <p class="small text-muted mb-0">— Гостья ProMama</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card card-soft h-100 p-3">
+            <div class="d-flex align-items-center mb-2">
+              <span class="icon-circle me-2">★</span>
+              <strong>4.8</strong>
+            </div>
+            <p class="small mb-2">
+              «Очень бережное отношение и тишина. Формат после родов — это ровно то, что было нужно моему телу и нервам».
+            </p>
+            <p class="small text-muted mb-0">— Гостья ProMama</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card card-soft h-100 p-3">
+            <div class="d-flex align-items-center mb-2">
+              <span class="icon-circle me-2">★</span>
+              <strong>5.0</strong>
+            </div>
+            <p class="small mb-2">
+              «Номер с видом на горы и тёплые пледы — идеальная комбинация. Вернусь ещё раз».
+            </p>
+            <p class="small text-muted mb-0">— Гостья ProMama</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакты + форма -->
+  <section class="py-5 bg-light" id="contacts">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-5">
+          <h2 class="section-title">Заявка на день в ProMama</h2>
+          <p class="section-subtitle mb-3">
+            Оставьте контакты — координатор свяжется с вами в WhatsApp или
+            позвонит, чтобы подобрать формат и дату.
+          </p>
+          <ul class="list-unstyled small mb-3">
+            <li class="mb-1">📞 Телефон: +7 (701) 000-00-00</li>
+            <li class="mb-1">📱 WhatsApp: +7 (701) 000-00-00</li>
+            <li class="mb-1">📍 Локация: эко-пространство за городом (адрес по брони)</li>
+          </ul>
+        </div>
+        <div class="col-lg-7">
+          <div class="card card-soft p-4">
+            <form id="lead-form">
+              <div class="mb-3">
+                <label for="name" class="form-label">Ваше имя</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="name"
+                  name="name"
+                  placeholder="Как к вам обращаться?"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="phone" class="form-label">Телефон / WhatsApp</label>
+                <input
+                  type="tel"
+                  class="form-control"
+                  id="phone"
+                  name="phone"
+                  placeholder="+7..."
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Желаемая дата</label>
+                <div class="daterange-wrapper">
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="dateRange"
+                    name="dateRange"
+                    placeholder="Выберите период (От — До)"
+                    readonly
+                  />
+                  <div class="daterange-popover" id="dateRangePopover" aria-hidden="true">
+                    <div class="row g-2 mb-2">
+                      <div class="col-6">
+                        <label for="dateFrom" class="form-label small mb-1">От</label>
+                        <input type="date" class="form-control" id="dateFrom" />
+                      </div>
+                      <div class="col-6">
+                        <label for="dateTo" class="form-label small mb-1">До</label>
+                        <input type="date" class="form-control" id="dateTo" />
+                      </div>
+                    </div>
+                    <div class="daterange-actions">
+                      <button type="button" class="btn btn-light btn-sm" id="dateClearBtn">Очистить</button>
+                      <button type="button" class="btn btn-success btn-sm" id="dateApplyBtn">Выбрать</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="format" class="form-label">Формат программы</label>
+                <select class="form-select" id="format" name="format">
+                  <option value="">Выберите или оставьте пустым</option>
+                  <option>День релакса</option>
+                  <option>После родов</option>
+                  <option>С малышом</option>
+                  <option>Пока не знаю, хочу обсудить</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label for="comment" class="form-label">Комментарий</label>
+                <textarea
+                  class="form-control"
+                  id="comment"
+                  name="comment"
+                  rows="3"
+                  placeholder="Можно добавить детали: когда родили, есть ли особенности здоровья и т.п."
+                ></textarea>
+              </div>
+              <button type="submit" class="btn btn-success w-100">
+                Отправить заявку
+              </button>
+              <p class="small text-muted mt-2 mb-0" id="form-status">
+                Сейчас форма работает в демо-режиме. Позже сюда подключим CRM Bitrix24.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row align-items-center gy-3">
+        <div class="col-md-6">
+          <p class="mb-0">
+            © <span id="year"></span> ProMama eco. Пространство женского восстановления.
+          </p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <a
+            href="https://wa.me/77756917777"
+            class="link-light text-decoration-none me-3"
+            target="_blank"
+            rel="noopener"
+          >
+            WhatsApp
+          </a>
+          <a href="#" class="link-light text-decoration-none">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox modal -->
+  <div id="lightbox" class="lightbox-backdrop" aria-hidden="true">
+    <div class="lightbox-content">
+      <button id="lightbox-close" class="lightbox-close" aria-label="Закрыть">×</button>
+      <div class="lightbox-nav">
+        <button id="lightbox-prev" class="lightbox-btn" aria-label="Предыдущее">‹</button>
+        <button id="lightbox-next" class="lightbox-btn" aria-label="Следующее">›</button>
+      </div>
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-caption-bar">
+        <span id="lightbox-index"></span>
+        <span id="lightbox-caption"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Плавающая WhatsApp-кнопка -->
+  <a
+    href="https://wa.me/77756917777?text=Здравствуйте,%20хочу%20забронировать%20день%20в%20ProMama"
+    class="whatsapp-float"
+    target="_blank"
+    rel="noopener"
+  >
+    <span>WhatsApp</span>
+  </a>
+
+  <!-- Bootstrap JS -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    crossorigin="anonymous"
+  ></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear()
+
+    const form = document.getElementById('lead-form')
+    const statusEl = document.getElementById('form-status')
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault()
+      statusEl.textContent =
+        'Заявка пока не уходит в CRM (демо). Далее тут будет отправка в Bitrix24 через Cloudflare Worker.'
+      statusEl.classList.remove('text-muted')
+      statusEl.classList.add('text-success')
+    })
+
+    // Date range popover logic
+    const dateRangeInput = document.getElementById('dateRange')
+    const dateRangePopover = document.getElementById('dateRangePopover')
+    const dateFrom = document.getElementById('dateFrom')
+    const dateTo = document.getElementById('dateTo')
+    const dateApplyBtn = document.getElementById('dateApplyBtn')
+    const dateClearBtn = document.getElementById('dateClearBtn')
+
+    function formatDate(val) {
+      return val
+    }
+
+    function updateInput() {
+      const fromVal = dateFrom.value
+      const toVal = dateTo.value
+      if (fromVal && toVal) {
+        dateRangeInput.value = `${fromVal} — ${toVal}`
+      } else if (fromVal || toVal) {
+        dateRangeInput.value = fromVal || toVal
+      } else {
+        dateRangeInput.value = ''
+      }
+    }
+
+    dateRangeInput.addEventListener('focus', () => {
+      dateRangePopover.classList.add('show')
+      dateRangePopover.setAttribute('aria-hidden', 'false')
+    })
+    dateRangeInput.addEventListener('click', () => {
+      dateRangePopover.classList.add('show')
+      dateRangePopover.setAttribute('aria-hidden', 'false')
+    })
+    dateApplyBtn.addEventListener('click', () => {
+      updateInput()
+      dateRangePopover.classList.remove('show')
+      dateRangePopover.setAttribute('aria-hidden', 'true')
+      dateRangeInput.blur()
+    })
+    dateClearBtn.addEventListener('click', () => {
+      dateFrom.value = ''
+      dateTo.value = ''
+      updateInput()
+    })
+    document.addEventListener('click', (e) => {
+      const within = e.target === dateRangeInput || dateRangePopover.contains(e.target)
+      if (!within) {
+        dateRangePopover.classList.remove('show')
+        dateRangePopover.setAttribute('aria-hidden', 'true')
+      }
+    })
+
+    // Lightbox logic
+    const lightbox = document.getElementById('lightbox')
+    const lightboxImg = document.getElementById('lightbox-img')
+    const lightboxCaption = document.getElementById('lightbox-caption')
+    const lightboxIndexEl = document.getElementById('lightbox-index')
+    const lightboxClose = document.getElementById('lightbox-close')
+    const prevBtn = document.getElementById('lightbox-prev')
+    const nextBtn = document.getElementById('lightbox-next')
+    const heroSection = document.querySelector('.hero')
+    if(heroSection){
+      heroSection.style.cursor='zoom-in'
+      if(!heroSection.querySelector('img.hero-virtual')){
+        const virtual = document.createElement('img')
+        virtual.src='images/hero-mom-tea.png'
+        virtual.alt='День полного восстановления в ProMama'
+        virtual.className='hero-virtual js-lightbox d-none'
+        heroSection.appendChild(virtual)
+      }
+    }
+    const galleryImages = Array.from(document.querySelectorAll('.js-lightbox'))
+    let currentIndex = -1
+
+    function openAt(index){
+      currentIndex = (index + galleryImages.length) % galleryImages.length
+      const imgEl = galleryImages[currentIndex]
+      const full = imgEl.getAttribute('data-full') || imgEl.getAttribute('src')
+      lightboxImg.src = full
+      lightboxImg.alt = imgEl.alt || ''
+      lightboxCaption.textContent = imgEl.alt || ''
+      lightboxIndexEl.textContent = `${currentIndex+1}/${galleryImages.length}`
+      lightbox.classList.add('show')
+      lightbox.setAttribute('aria-hidden','false')
+      preloadAdjacent()
+    }
+
+    function preloadAdjacent(){
+      [currentIndex-1, currentIndex+1].forEach(i=>{
+        const idx = (i + galleryImages.length) % galleryImages.length
+        const el = galleryImages[idx]
+        const src = el.getAttribute('data-full') || el.getAttribute('src')
+        const pre = new Image()
+        pre.src = src
+      })
+    }
+
+    galleryImages.forEach((img, i)=>{
+      img.style.cursor='zoom-in'
+      img.addEventListener('click',()=>openAt(i))
+    })
+    if(heroSection){
+      const virtual = heroSection.querySelector('img.hero-virtual')
+      heroSection.addEventListener('click',()=>{
+        if(virtual){ openAt(galleryImages.indexOf(virtual)) }
+      })
+    }
+
+    function closeLightbox(){
+      lightbox.classList.remove('show')
+      lightbox.setAttribute('aria-hidden','true')
+      lightboxImg.src=''
+      currentIndex = -1
+    }
+    function showNext(){ if(currentIndex!==-1) openAt(currentIndex+1) }
+    function showPrev(){ if(currentIndex!==-1) openAt(currentIndex-1) }
+
+    nextBtn.addEventListener('click', showNext)
+    prevBtn.addEventListener('click', showPrev)
+    lightboxClose.addEventListener('click', closeLightbox)
+    lightbox.addEventListener('click', e=>{ if(e.target===lightbox) closeLightbox() })
+    document.addEventListener('keydown', e=>{
+      if(!lightbox.classList.contains('show')) return
+      if(e.key==='Escape') closeLightbox()
+      if(e.key==='ArrowRight') showNext()
+      if(e.key==='ArrowLeft') showPrev()
+    })
+
+    // Swipe for mobile
+    let touchStartX = 0
+    lightbox.addEventListener('touchstart', e=>{ touchStartX = e.changedTouches[0].clientX })
+    lightbox.addEventListener('touchend', e=>{
+      const dx = e.changedTouches[0].clientX - touchStartX
+      if(Math.abs(dx) > 40){ dx < 0 ? showNext() : showPrev() }
+    })
+  </script>
+</body>
+</html>
